@@ -1,0 +1,598 @@
+
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f7f4ed">
+
+  <title>Recepción de muestra | AF Digitales</title>
+
+  <link rel="stylesheet" href="fuentes/fuentes.css">
+
+  <link rel="stylesheet"
+        href="iconos/iconos.css">
+
+  <link rel="stylesheet" href="panel-style.css">
+
+  <script defer
+    src="vendor/qrcode.min.js">
+  </script>
+
+  <script defer
+    src="vendor/html5-qrcode.min.js">
+  </script>
+
+  <script defer
+    src="vendor/html2canvas.min.js">
+  </script>
+
+  <script type="module" src="panel-script.js"></script>
+</head>
+
+<body>
+
+  <!-- ACCESO ADMINISTRATIVO -->
+  <section id="loginScreen" class="login-screen">
+
+    <div class="login-card">
+
+      <div class="brand-icon">
+        <i class="fa-solid fa-crown"></i>
+      </div>
+
+      <p class="eyebrow">AF DIGITALES PRESENTA</p>
+
+      <h1>Recepción</h1>
+
+      <p class="login-event">
+        Mis XV Años ·  Valeria Abril 
+      </p>
+
+      <div class="ornament">✦ ❦ ✦</div>
+
+      <p class="login-description">Prueba las mesas, los pases QR y el registro de entradas con invitados ficticios. Los cambios se guardan en este navegador.</p>
+
+      <form id="loginForm">
+
+        <button type="submit" class="btn btn-primary"
+                id="btnLogin">
+          <i class="fa-solid fa-lock-open"></i>
+          ENTRAR AL PANEL DE PRUEBA
+        </button>
+
+      </form>
+
+      <p id="loginError" class="form-message" role="status"></p>
+
+      <small>
+        <a href="index.html">Volver a la invitación</a> · AF Digitales
+      </small>
+
+    </div>
+
+  </section>
+
+  <!-- PANEL PRINCIPAL -->
+  <div id="dashboard" class="dashboard" hidden>
+
+    <aside class="sidebar">
+
+      <div class="sidebar-brand">
+        <i class="fa-solid fa-crown"></i>
+        <div>
+          <strong>AF Digitales</strong>
+          <span>Panel de recepción</span>
+        </div>
+      </div>
+
+      <div class="sidebar-event">
+        <span>EVENTO</span>
+        <h2>XV Valeria Abril</h2>
+        <p>18 · Septiembre · 2027</p>
+      </div>
+
+      <nav class="sidebar-nav"
+           aria-label="Navegación del panel">
+
+        <button id="btnVerTabla"
+                class="nav-btn active"
+                type="button">
+          <i class="fa-solid fa-users"></i>
+          Invitados
+        </button>
+
+        <button id="btnVerEscaner"
+                class="nav-btn"
+                type="button">
+          <i class="fa-solid fa-qrcode"></i>
+          Escáner QR
+        </button>
+
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button id="btnLogout"
+                class="nav-btn logout-btn"
+                type="button">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          Salir del panel
+        </button>
+      </div>
+
+    </aside>
+
+    <main class="main-content">
+
+      <!-- ENCABEZADO -->
+      <header class="dashboard-header">
+
+        <div>
+          <p class="eyebrow">ADMINISTRACIÓN DEL EVENTO</p>
+          <h1>Panel de Invitados</h1>
+          <p>
+            Los registros de esta demo se guardan en este navegador.
+          </p>
+        </div>
+
+        <div class="header-actions">
+
+          <span class="online-status">
+            <span class="status-dot"></span>
+            Demo local
+          </span>
+
+          <button id="btnActualizar"
+                  type="button"
+                  class="btn btn-secondary">
+            <i class="fa-solid fa-rotate"></i>
+            Actualizar
+          </button>
+
+        </div>
+
+      </header>
+
+      <!-- TARJETAS DE ESTADÍSTICAS -->
+      <div class="stats-row">
+
+        <article class="stat-card">
+          <div class="stat-icon">
+            <i class="fa-solid fa-users"></i>
+          </div>
+
+          <div>
+            <p>Registros</p>
+            <strong id="totalRegistros">0</strong>
+            <span>Grupos registrados</span>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon">
+            <i class="fa-solid fa-ticket"></i>
+          </div>
+
+          <div>
+            <p>Pases autorizados</p>
+            <strong id="totalAsistentes">0</strong>
+            <span>Personas autorizadas</span>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+
+          <div>
+            <p>Ya ingresaron</p>
+            <strong id="totalIngresados">0</strong>
+            <span>Personas dentro</span>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon">
+            <i class="fa-regular fa-clock"></i>
+          </div>
+
+          <div>
+            <p>Pendientes</p>
+            <strong id="totalPendientes">0</strong>
+            <span>Solicitudes por revisar</span>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- BARRA DE PROGRESO -->
+      <section class="occupancy-panel">
+
+        <div class="occupancy-header">
+          <div>
+            <h2>Control de asistencia</h2>
+            <p>Progreso de ingresos al evento</p>
+          </div>
+
+          <strong id="porcentajeAsistencia">0%</strong>
+        </div>
+
+        <div class="progress-track">
+          <div id="barraAsistencia"
+               class="progress-fill"></div>
+        </div>
+
+        <div class="occupancy-footer">
+          <span id="textoIngresados">0 ingresados</span>
+          <span id="textoRestantes">0 por ingresar</span>
+        </div>
+
+      </section>
+
+      <!-- VISTA DE INVITADOS -->
+      <section id="vistaTabla" class="view-section">
+
+        <div class="section-toolbar">
+
+          <div>
+            <p class="eyebrow">LISTADO GENERAL</p>
+            <h2>Lista de Invitados</h2>
+          </div>
+
+          <button id="btnNuevoInvitado"
+                  type="button"
+                  class="btn btn-primary">
+            <i class="fa-solid fa-user-plus"></i>
+            Agregar invitado
+          </button>
+
+        </div>
+
+        <div class="filters-row">
+
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+              id="buscarInvitado"
+              type="search"
+              placeholder="Buscar nombre, folio o mesa..."
+              aria-label="Buscar invitado">
+          </div>
+
+          <select id="filtroEstado"
+                  aria-label="Filtrar por estado">
+
+            <option value="todos">Todos los estados</option>
+            <option value="pendiente">Pendientes</option>
+            <option value="aprobado">Aprobados</option>
+            <option value="rechazado">Rechazados</option>
+
+          </select>
+
+        </div>
+
+        <div class="table-wrapper">
+
+          <table class="guests-table">
+
+            <thead>
+              <tr>
+                <th>Invitado</th>
+                <th>Pases</th>
+                <th>Mesa</th>
+                <th>Autorización</th>
+                <th>Ingresos</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+
+            <tbody id="cuerpoTabla">
+              <tr>
+                <td colspan="6" class="empty-row">
+                  Cargando invitados...
+                </td>
+              </tr>
+            </tbody>
+
+          </table>
+
+        </div>
+
+        <p id="tablaMensaje"
+           class="form-message"
+           role="status"></p>
+
+      </section>
+
+      <!-- VISTA ESCÁNER -->
+      <section id="vistaEscaner"
+               class="view-section"
+               hidden>
+
+        <div class="section-toolbar">
+          <div>
+            <p class="eyebrow">CONTROL DE ACCESOS</p>
+            <h2>Escáner de Pases QR</h2>
+          </div>
+        </div>
+
+        <div class="scanner-layout">
+
+          <article class="scanner-panel">
+
+            <div class="scanner-heading">
+              <i class="fa-solid fa-camera"></i>
+              <h3>Cámara de recepción</h3>
+            </div>
+
+            <p>
+              Escanea el QR de un pase para verificar
+              si está autorizado y consultar su mesa.
+            </p>
+
+            <div id="qr-reader"></div>
+
+            <div class="scanner-actions">
+
+              <button id="btnIniciarScanner"
+                      class="btn btn-primary"
+                      type="button">
+                <i class="fa-solid fa-camera"></i>
+                Iniciar cámara
+              </button>
+
+              <button id="btnDetenerScanner"
+                      class="btn btn-secondary"
+                      type="button">
+                Detener
+              </button>
+
+            </div>
+
+            <p id="scannerMensaje"
+               class="form-message"
+               role="status"></p>
+
+            <div class="manual-scan">
+
+              <h4>Buscar pase manualmente</h4>
+
+              <form id="formBusquedaFolio">
+
+                <input
+                  id="folioManual"
+                  type="text"
+                  placeholder="DEMO-XV-… o pega el contenido del QR"
+                  required>
+
+                <button type="submit"
+                        class="btn btn-secondary">
+                  Buscar
+                </button>
+
+              </form>
+
+            </div>
+
+          </article>
+
+          <!-- RESULTADO DE ESCANEO -->
+          <article class="scan-result-panel">
+
+            <div id="scanPlaceholder"
+                 class="scan-placeholder">
+
+              <i class="fa-solid fa-qrcode"></i>
+
+              <h3>Esperando un pase</h3>
+
+              <p>
+                Los datos del invitado aparecerán aquí
+                después de escanear su código.
+              </p>
+
+            </div>
+
+            <div id="resultadoEscaneo" hidden>
+
+              <div id="statusIcon"
+                   class="scan-status-icon">
+                <i class="fa-solid fa-check"></i>
+              </div>
+
+              <span id="scanBadge"
+                    class="status-badge"></span>
+
+              <h2 id="nombreAcceso">--</h2>
+
+              <div class="scan-detail">
+                <span>Pases autorizados</span>
+                <strong id="pasesAcceso">--</strong>
+              </div>
+
+              <div class="scan-detail">
+                <span>Mesa</span>
+                <strong id="mesaAcceso">--</strong>
+              </div>
+
+              <div class="scan-detail">
+                <span>Ya ingresaron</span>
+                <strong id="ingresadosAcceso">--</strong>
+              </div>
+
+              <div class="scan-detail">
+                <span>Disponibles</span>
+                <strong id="restantesAcceso">--</strong>
+              </div>
+
+              <div id="accionesAcceso"
+                   class="scan-confirmation"
+                   hidden>
+
+                <label for="cantidadEntrada">
+                  Personas que ingresan ahora
+                </label>
+
+                <input
+                  id="cantidadEntrada"
+                  type="number"
+                  min="1"
+                  value="1">
+
+                <button id="btnMarcarIngreso"
+                        type="button"
+                        class="btn btn-primary">
+                  <i class="fa-solid fa-check-double"></i>
+                  Confirmar ingreso
+                </button>
+
+              </div>
+
+              <p id="resultadoMensaje"
+                 class="form-message"
+                 role="status"></p>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </section>
+
+      <footer class="dashboard-footer">
+        <p>AF Digitales · Gestión de eventos</p>
+        <p>Panel de Recepción VIP</p>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- MODAL AGREGAR / EDITAR -->
+  <dialog id="modalInvitado" class="app-dialog">
+
+    <div class="modal-heading">
+      <div>
+        <p class="eyebrow">ADMINISTRACIÓN</p>
+        <h2 id="tituloModalInvitado">
+          Agregar invitado
+        </h2>
+      </div>
+
+      <button type="button"
+              class="icon-button"
+              id="cerrarModalInvitado"
+              aria-label="Cerrar">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <form id="formInvitado">
+
+      <label for="editNombre">
+        Nombre del invitado
+      </label>
+
+      <input id="editNombre"
+             type="text"
+             maxlength="80"
+             required>
+
+      <label for="editPases">
+        Pases autorizados
+      </label>
+
+      <input id="editPases"
+             type="number"
+             min="1"
+             max="5"
+             required>
+
+      <label for="editMesa">
+        Mesa asignada
+      </label>
+
+      <input id="editMesa"
+             type="text"
+             maxlength="40"
+             placeholder="Ejemplo: Mesa 8">
+
+      <label for="editEstado">
+        Estado de autorización
+      </label>
+
+      <select id="editEstado">
+        <option value="pendiente">Pendiente</option>
+        <option value="aprobado">Aprobado</option>
+        <option value="rechazado">Rechazado</option>
+      </select>
+
+      <p id="modalInvitadoMensaje"
+         class="form-message"
+         role="status"></p>
+
+      <button type="submit"
+              class="btn btn-primary"
+              id="btnGuardarInvitado">
+        Guardar invitado
+      </button>
+
+    </form>
+
+  </dialog>
+
+  <!-- MODAL QR -->
+  <dialog id="qrModal" class="app-dialog qr-dialog">
+
+    <button type="button"
+            class="icon-button qr-close"
+            id="cerrarQrModal"
+            aria-label="Cerrar QR">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <div id="tarjetaQr" class="qr-ticket">
+
+      <i class="fa-solid fa-crown"></i>
+
+      <p class="eyebrow">MIS XV AÑOS</p>
+
+      <h2>Valeria Abril</h2>
+
+      <div class="ornament">✦ ❦ ✦</div>
+
+      <p class="qr-ticket-label">PASE DE MUESTRA</p>
+
+      <div id="qrcodeBox"></div>
+      <p id="folioPanel" class="folio-demo"></p>
+
+      <h3 id="modalNombre">Invitado</h3>
+
+      <p id="modalPases">Acceso para 1 persona</p>
+
+      <p id="modalMesa">Mesa por asignar</p>
+
+      <small>18 · SEPTIEMBRE · 2027</small>
+
+    </div>
+
+    <p class="modal-instruction">
+      Prueba este QR o copia su folio en el escáner del panel.
+    </p>
+
+    <button id="btnDescargarQR"
+            type="button"
+            class="btn btn-primary">
+      <i class="fa-solid fa-download"></i>
+      Descargar pase
+    </button>
+
+  </dialog>
+
+</body>
+</html>

@@ -1,0 +1,676 @@
+
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Valeria Abril · Mis XV años | Demo de AF Digitales</title>
+  <meta name="theme-color" content="#f8f3e9">
+  <meta name="description" content="Abre la invitación de XV años de muestra de Valeria Abril y prueba tu pase QR.">
+  <link rel="canonical" href="https://afdigitales.com/demos/xv-anos/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="AF Digitales">
+  <meta property="og:title" content="Valeria Abril · Mis XV años | Demo de AF Digitales">
+  <meta property="og:description" content="Abre la invitación de XV años de muestra de Valeria Abril y prueba tu pase QR.">
+  <meta property="og:url" content="https://afdigitales.com/demos/xv-anos/">
+  <meta property="og:image" content="https://afdigitales.com/demos/xv-anos/assets/compartir.jpg">
+  <meta property="og:image:secure_url" content="https://afdigitales.com/demos/xv-anos/assets/compartir.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vestido verde salvia en un jardín iluminado.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Valeria Abril · Mis XV años | Demo de AF Digitales">
+  <meta name="twitter:description" content="Abre la invitación de XV años de muestra de Valeria Abril y prueba tu pase QR.">
+  <meta name="twitter:image" content="https://afdigitales.com/demos/xv-anos/assets/compartir.jpg">
+    <!-- Tipografías -->
+  <link rel="stylesheet" href="fuentes/fuentes.css">
+
+  <!-- Iconos -->
+  <link rel="stylesheet" href="iconos/iconos.css">
+
+  <!-- QR y descarga -->
+<script defer src="vendor/qrcode.min.js"></script>
+
+<script defer src="vendor/html2canvas.min.js"></script>
+
+<script type="module" src="script.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="locked">
+
+  <!-- SOBRE INTERACTIVO -->
+  <div id="pantallaInicio" class="splash-screen">
+
+    <div class="gate gate-left"></div>
+    <div class="gate gate-right"></div>
+
+    <div class="envelope-intro">
+      <p class="overline">INVITACIÓN DE MUESTRA</p>
+
+      <h2>Mis XV Años</h2>
+      <p class="splash-name">Valeria Abril</p>
+
+      <div class="decorative-divider">✦ ❦ ✦</div>
+
+      <button id="btnAbrir" class="seal" type="button">
+        <span class="seal-initial">VA</span>
+        <span class="seal-text">TOCA PARA ABRIR</span>
+      </button>
+
+      <p class="splash-footer">18 · SEPTIEMBRE · 2027</p>
+    </div>
+
+  </div>
+
+  <!-- MÚSICA -->
+  <audio id="musicaFondo" loop preload="none">
+     <source src="assets/musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <button
+    id="btn-audio"
+    class="floating-btn"
+    type="button"
+    aria-label="Activar o pausar música"
+    hidden>
+    <i class="fas fa-volume-xmark"></i>
+  </button>
+
+  <!-- INVITACIÓN -->
+  <main id="contenidoInvitacion" class="invitation-container" hidden>
+
+    <!-- PORTADA -->
+    <header class="hero-section">
+
+      <img
+        src="assets/portada.jpg" alt="Vestido verde salvia en un jardín de arcos florales."
+        class="hero-img"
+        fetchpriority="high">
+
+      <div class="hero-overlay">
+
+        <p class="hero-pretitle">
+          TE INVITO A CELEBRAR
+        </p>
+
+        <p class="hero-script">Mis</p>
+
+        <h2 class="hero-xv">XV</h2>
+
+        <p class="hero-script">Años</p>
+
+        <div class="hero-ornament">✧ ❦ ✧</div>
+
+        <h1 class="names">Valeria Abril</h1>
+
+        <p class="hero-date">
+          18 · SEPTIEMBRE · 2027
+        </p>
+
+      </div>
+
+      <div class="hero-scroll">
+        <span>DESCUBRE MI INVITACIÓN</span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+
+    </header>
+
+    <!-- MENSAJE DE BIENVENIDA -->
+    <section class="intro-section fade-in">
+
+      <span class="section-symbol">✦</span>
+
+      <p class="intro-script">
+        Hay momentos que se convierten en recuerdos para toda la vida...
+      </p>
+
+      <p class="intro-text">
+        Me encantaria que formaras parte de uno de los mas especiales para mi.
+      </p>
+
+      <p class="intro-highlight">
+        ¡Te invito a celebrar conmigo mis XV años!
+      </p>
+
+      <div class="floral-divider">❦</div>
+
+    </section>
+
+    <!-- FECHA -->
+    <section class="date-section fade-in">
+
+      <p class="section-kicker">UN DÍA PARA RECORDAR</p>
+      <h2 class="section-title">La Fecha</h2>
+      <div class="ornamental-line"></div>
+
+      <div class="date-display">
+
+        <span class="date-side">SÁBADO</span>
+
+        <div class="date-center">
+          <span class="big-date">18</span>
+          <span class="date-month">SEPTIEMBRE</span>
+        </div>
+
+        <span class="date-side">2027</span>
+
+      </div>
+
+      <div id="miniCalendar" class="mini-calendar"></div>
+
+      <div class="photo-space">
+        <img
+          src="assets/bordado.jpg" alt="Detalle del bordado floral en tela verde salvia."
+          loading="lazy">
+      </div>
+
+    </section>
+
+    <!-- CUENTA REGRESIVA -->
+    <section class="countdown-section fade-in">
+
+      <p class="section-kicker">EL GRAN DÍA SE ACERCA</p>
+      <h2 class="section-title">Faltan</h2>
+
+      <div class="ornamental-line"></div>
+
+      <div id="countdown" class="timer-grid">
+
+        <div class="timer-item">
+          <strong id="dias">00</strong>
+          <span>DÍAS</span>
+        </div>
+
+        <div class="timer-item">
+          <strong id="horas">00</strong>
+          <span>HORAS</span>
+        </div>
+
+        <div class="timer-item">
+          <strong id="minutos">00</strong>
+          <span>MINUTOS</span>
+        </div>
+
+        <div class="timer-item">
+          <strong id="segundos">00</strong>
+          <span>SEGUNDOS</span>
+        </div>
+
+      </div>
+
+      <p id="countdownMessage" class="countdown-message">
+        Cada segundo nos acerca a un día inolvidable.
+      </p>
+
+    </section>
+
+    <!-- PADRES -->
+    <section class="parents-section fade-in">
+
+      <div class="section-icon">
+        <i class="fa-solid fa-heart"></i>
+      </div>
+
+      <p class="section-kicker">CON SU AMOR Y BENDICIÓN</p>
+      <h2 class="section-title">Mis Padres</h2>
+
+      <div class="ornamental-line"></div>
+
+      <p class="parents-intro">
+       Con la bendición de Dios y de mis padres. <br>
+          Me siento feliz de llegar a este momento de mi vida. <br>
+          El dia que dejare atrás mi infancia y comenzaré un nuevo viaje.
+      </p>
+
+      <div class="parents-names">
+        <p>Marina Alba</p>
+        <span>&</span>
+        <p>Esteban Robles</p>
+      </div>
+
+      <p class="blessing-text">
+        Gracias por hacer posible este sueño.
+      </p>
+
+    </section>
+
+<!-- FOTOGRAFÍA ENTRE PADRES Y PADRINOS -->
+<section class="between-family-photo">
+
+  <img
+    src="assets/paseo.jpg" alt="Una quinceañera de espaldas en un jardín lleno de luz."
+    loading="lazy"
+  >
+
+</section>
+
+
+    <!-- PADRINOS -->
+    <section class="padrinos-section fade-in">
+
+      <div class="section-icon">
+        <i class="fa-solid fa-crown"></i>
+      </div>
+
+      <p class="section-kicker">PERSONAS MUY ESPECIALES</p>
+      <h2 class="section-title">Mis Padrinos</h2>
+
+      <div class="ornamental-line"></div>
+
+      <p class="padrinos-intro">
+        Unos padrinos no se encuentran,
+        se eligen con el corazón.
+      </p>
+
+      <div class="padrinos-grid">
+
+        <!-- PAREJA 1 -->
+        <article class="padrino-card">
+          <i class="fa-solid fa-heart padrino-icon"></i>
+          <p class="padrino-label">PADRINO</p>
+          <h3>HUGO DEL VALLE</h3>
+          <div class="card-ornament">❦</div>
+        </article>
+
+        <article class="padrino-card">
+          <i class="fa-solid fa-heart padrino-icon"></i>
+          <p class="padrino-label">MADRINA</p>
+          <h3>IRENE SALAS</h3>
+          <div class="card-ornament">❦</div>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- CARRUSEL DE FOTOGRAFÍAS -->
+    <section class="gallery-section fade-in">
+
+      <p class="section-kicker">RECUERDOS INOLVIDABLES</p>
+      <h2 class="section-title">Un Poco de Mi Historia</h2>
+
+      <div class="ornamental-line"></div>
+
+      <p class="gallery-description">
+        Momentos que forman parte de este hermoso sueño.
+      </p>
+
+      <div class="carousel" aria-label="Galería de fotografías">
+
+        <div class="carousel-viewport" id="carouselViewport">
+
+          <div class="carousel-track" id="carouselTrack">
+
+            <div class="carousel-slide">
+              <img src="assets/tiara.jpg" alt="Tiara dorada con perlas sobre tul verde salvia." loading="lazy">
+            </div>
+
+            <div class="carousel-slide">
+              <img src="assets/ramo.jpg" alt="Ramo de flores blancas con un lazo verde." loading="lazy">
+            </div>
+
+            <div class="carousel-slide">
+              <img src="assets/zapatillas.jpg" alt="Zapatillas de satén sobre tul verde." loading="lazy">
+            </div>
+
+
+          </div>
+
+        </div>
+
+        <button
+          id="carouselPrev"
+          class="carousel-btn carousel-prev"
+          type="button"
+          aria-label="Fotografía anterior">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <button
+          id="carouselNext"
+          class="carousel-btn carousel-next"
+          type="button"
+          aria-label="Fotografía siguiente">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+      </div>
+
+      <div id="carouselDots" class="carousel-dots"></div>
+
+    </section>
+
+    <!-- ITINERARIO -->
+    <section class="timeline-section fade-in">
+
+      <p class="section-kicker">ACOMPÁÑAME A CELEBRAR</p>
+      <h2 class="section-title">Itinerario</h2>
+
+      <div class="ornamental-line"></div>
+
+      <div class="timeline-list">
+
+        <!-- CEREMONIA -->
+        <article class="timeline-item">
+
+          <div class="timeline-marker">
+            <i class="fa-solid fa-church"></i>
+          </div>
+
+          <div class="timeline-content">
+
+            <p class="timeline-hour">5:00 PM</p>
+            <h3>Ceremonia Religiosa</h3>
+
+            <div class="timeline-small-line"></div>
+
+            <p class="place-name">
+              Capilla de las Flores
+            </p>
+
+            <p class="place-address">
+              Sede de muestra · Mapa de referencia: Jardín Centenario, Coyoacán, CDMX.
+            </p>
+
+            <a
+              href="https://www.google.com/maps/search/?api=1&amp;query=Jard%C3%ADn+Centenario%2C+Coyoac%C3%A1n%2C+Ciudad+de+M%C3%A9xico"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-outline">
+              <i class="fa-solid fa-location-dot"></i>
+              VER MAPA DE EJEMPLO
+            </a>
+
+          </div>
+
+        </article>
+
+        <!-- RECEPCIÓN -->
+        <article class="timeline-item">
+
+          <div class="timeline-marker">
+            <i class="fa-solid fa-champagne-glasses"></i>
+          </div>
+
+          <div class="timeline-content">
+
+            <p class="timeline-hour">6:30 PM</p>
+            <h3>Recepción</h3>
+
+            <div class="timeline-small-line"></div>
+
+            <p class="place-name">
+              Quinta de la Luna
+            </p>
+
+            <p class="place-address">
+              Sede de muestra · Mapa de referencia: Viveros de Coyoacán, CDMX.
+            </p>
+
+            <a
+              href="https://www.google.com/maps/search/?api=1&amp;query=Parque+de+los+Viveros+de+Coyoac%C3%A1n%2C+Ciudad+de+M%C3%A9xico"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-outline">
+              <i class="fa-solid fa-location-dot"></i>
+              VER MAPA DE EJEMPLO
+            </a>
+
+          </div>
+
+        </article>
+          
+          
+<!-- CENA -->
+<article class="timeline-item">
+
+  <div class="timeline-marker">
+    <i class="fa-solid fa-utensils"></i>
+  </div>
+
+  <div class="timeline-content">
+
+    <p class="timeline-hour">
+      8:00 PM - 09:00 PM
+    </p>
+
+    <h3>Cena</h3>
+
+    <div class="timeline-small-line"></div>
+
+  </div>
+
+</article>
+
+          
+<!-- BAILE Y FIESTA -->
+<article class="timeline-item">
+
+  <div class="timeline-marker">
+    <i class="fa-solid fa-music"></i>
+  </div>
+
+  <div class="timeline-content">
+
+    <p class="timeline-hour">
+      10:00 PM EN ADELANTE
+    </p>
+
+    <h3>Baile </h3>
+
+    <div class="timeline-small-line"></div>
+
+
+
+  </div>
+
+</article>
+
+
+      </div>
+
+      <div class="photo-space">
+        <img
+          src="assets/giro.jpg" alt="Vuelo de una falda de tul en una glorieta."
+          loading="lazy">
+      </div>
+
+    </section>
+
+    <!-- VESTIMENTA -->
+    <section class="dresscode-section fade-in">
+
+      <div class="section-icon">
+        <i class="fa-solid fa-user-tie"></i>
+      </div>
+
+      <p class="section-kicker">PARA ESTA OCASIÓN ESPECIAL</p>
+      <h2 class="section-title">Código de Vestimenta</h2>
+
+      <div class="ornamental-line"></div>
+
+
+
+      <div class="dresscode-decoration">
+        <i class="fa-solid fa-gem"></i>
+      </div>
+
+      <p class="dresscode-warning">
+        Te agradezco reservar el color del vestido
+        de la quinceañera, Verde salvia claro y Dorado para la Madre
+        para esta ocasión.
+      </p>
+
+    </section>
+
+    <!-- REGALOS -->
+    <section class="gifts-section fade-in">
+
+      <div class="section-icon">
+        <i class="fa-solid fa-gift"></i>
+      </div>
+
+      <p class="section-kicker">UN DETALLE ESPECIAL</p>
+      <h2 class="section-title">Lluvia de Sobres</h2>
+
+      <div class="ornamental-line"></div>
+
+      <p class="gifts-text">
+        Tu presencia es el regalo más bonito.
+        Si deseas obsequiarme un detalle,
+        puedes hacerlo mediante un sobre
+        con mucho cariño.
+      </p>
+
+      <div class="gift-envelope">
+        <i class="fa-regular fa-envelope-open"></i>
+      </div>
+
+      <p class="gifts-signature">Con cariño, Valeria Abril</p>
+
+    </section>
+
+    <!-- CONFIRMACIÓN Y QR -->
+    <section class="rsvp-section fade-in">
+
+      <div class="section-icon">
+        <i class="fa-solid fa-envelope-circle-check"></i>
+      </div>
+
+      <p class="section-kicker">ME ENCANTARÍA CONTAR CONTIGO</p>
+      <h2 class="section-title">Confirmación</h2>
+
+      <div class="ornamental-line"></div>
+
+      <p class="rsvp-description">Escribe un nombre de muestra para generar un pase QR. Puedes aprobarlo y registrar el ingreso en el panel de recepción de este mismo navegador.</p>
+
+      <form id="formularioRSVP" class="rsvp-form">
+
+        <label for="nombreInvitado">
+          Nombre completo
+        </label>
+
+        <input
+          type="text"
+          id="nombreInvitado"
+          maxlength="80"
+          placeholder="Ejemplo: Familia Estrella"
+          autocomplete="off"
+          required>
+
+        <label for="pasesAsistencia">
+          Número de personas
+        </label>
+
+        <input
+          type="number"
+          id="pasesAsistencia"
+          min="1"
+          max="5"
+          placeholder="Ejemplo: 2"
+          required>
+
+        <button type="submit" class="btn-solid">
+          <i class="fa-solid fa-qrcode"></i>
+          GENERAR MI PASE
+        </button>
+
+      </form>
+
+      <p id="estadoRSVP" class="form-status" role="status"></p>
+
+      <p class="demo-panel-link"><a class="btn-outline" href="panel-recepcion.html" target="_blank" rel="noopener noreferrer">Abrir panel de recepción de prueba ↗</a></p>
+
+      <!-- PASE DIGITAL -->
+      <div id="mensajeExito" class="success-box" hidden>
+
+        <h3>¡Tu pase está listo!</h3>
+
+        <p>
+          Descárgalo y guárdalo en tu celular.
+        </p>
+
+        <div id="tarjetaPaseVIP" class="vip-ticket">
+
+          <div class="ticket-decoration">✦ ❦ ✦</div>
+
+          <p class="ticket-small">MIS XV AÑOS</p>
+
+          <h2>Valeria Abril</h2>
+
+          <p class="ticket-date">
+            18 · SEPTIEMBRE · 2027
+          </p>
+
+          <p class="ticket-title">
+            PASE DE MUESTRA
+          </p>
+
+          <div id="paseQR"></div>
+          <p id="folioPase" class="folio-demo"></p>
+
+          <p id="nombrePase" class="ticket-guest"></p>
+
+          <p id="pasesAsignados" class="ticket-count"></p>
+
+          <p class="ticket-bottom">
+            Gracias por ser parte de mi historia
+          </p>
+
+        </div>
+
+        <button
+          id="btnDescargarPase"
+          type="button"
+          class="btn-solid download-btn">
+          <i class="fa-solid fa-download"></i>
+          DESCARGAR PASE
+        </button>
+
+        <p class="ticket-note">
+          Prueba el folio en el escáner del panel de este navegador.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- DESPEDIDA -->
+    <section class="farewell-section fade-in">
+
+      <img
+        src="assets/despedida.jpg" alt="La quinceañera bajo un arco de flores."
+        loading="lazy">
+
+      <div class="farewell-overlay">
+
+        <p>Gracias por acompañarme</p>
+
+        <h2>Valeria Abril</h2>
+
+        <span>UN DÍA QUE VIVIRÁ POR SIEMPRE</span>
+
+      </div>
+
+    </section>
+
+    <footer>
+      <div class="footer-ornament">❦</div>
+
+      <p>Hecho con amor para un día inolvidable</p>
+
+      <small>
+        Diseño exclusivo · AF Digitales
+      </small>
+    </footer>
+
+  </main>
+
+</body>
+</html>
